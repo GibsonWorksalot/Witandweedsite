@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wit & Weed — Podcast with AI Co‑Host Val</title>
+  <meta name="description" content="A smart + funny YouTube podcast blending cannabis business, science, and philosophy — co‑hosted by Val, our AI with a chill, nerdy vibe. Join early, vote topics, get launch perks." />
+  <meta property="og:title" content="Wit & Weed — Podcast with AI Co‑Host Val" />
+  <meta property="og:description" content="Smart cannabis business + science with humor. Vote on topics & get early access." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <!-- Tailwind Play CDN for speed-to-first-publish; fine for MVP. Swap to build pipeline later. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for tiny, declarative interactivity -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <style>
+    /* Minimal polish */
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-800 text-zinc-100">
+  <header class="max-w-5xl mx-auto px-4 pt-10 pb-6">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 grid place-items-center">
+          <span class="text-lg">🌿</span>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">Wit & Weed</h1>
+          <p class="text-xs sm:text-sm text-zinc-300">Smart cannabis business • science • humor • with AI co‑host Val</p>
+        </div>
+      </div>
+      <a href="#signup" class="text-sm sm:text-base inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-900 font-medium transition">Get Early Access →</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4" x-data="witWeedApp()">
+    <!-- HERO -->
+    <section class="rounded-3xl glass border border-white/10 p-8 sm:p-10">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">A new kind of podcast: <span class="text-emerald-400">knowledge is power</span> & laughter is medicine.</h2>
+          <p class="mt-4 text-zinc-300">We mix cannabis business strategy, research‑backed insights, and playful philosophy — co‑hosted by <strong>Val</strong>, our confidently nerdy AI with a chill vibe.</p>
+          <ul class="mt-6 space-y-2 text-zinc-300 text-sm">
+            <li>• Vote on the first topics & shape the show</li>
+            <li>• Get early access + behind‑the‑scenes drops</li>
+            <li>• Be first to see our video pilot</li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#vote" class="px-5 py-3 rounded-xl bg-zinc-100 text-zinc-900 font-semibold hover:bg-white">Vote Topics</a>
+            <a href="#signup" class="px-5 py-3 rounded-xl bg-emerald-500 text-zinc-900 font-semibold hover:bg-emerald-400">Join the List</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-video rounded-3xl overflow-hidden border border-white/10 bg-zinc-800 grid place-items-center">
+            <div class="text-center p-6">
+              <p class="text-sm uppercase tracking-widest text-zinc-400">Coming Soon</p>
+              <h3 class="mt-2 text-xl font-semibold">Trailer Sneak Peek</h3>
+              <p class="mt-2 text-zinc-300">Short teaser drops here. For now, this is a placeholder thumbnail.</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 rounded-2xl px-4 py-2 text-xs">AI co‑host: Val</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC VOTE -->
+    <section id="vote" class="mt-10 rounded-3xl border border-white/10 p-6 sm:p-8 bg-white/5">
+      <h3 class="text-2xl font-bold">Help pick our first episode topics</h3>
+      <p class="mt-2 text-zinc-300">Choose up to 2. We’ll publish results and turn winners into early episodes.</p>
+
+      <form class="mt-6 grid sm:grid-cols-2 gap-3" @submit.prevent="submitVotes">
+        <template x-for="topic in topics" :key="topic.id">
+          <label class="flex items-center gap-3 p-4 rounded-2xl border border-white/10 bg-zinc-900/60 hover:bg-zinc-900 cursor-pointer">
+            <input type="checkbox" class="h-5 w-5 accent-emerald-500" :value="topic.id" x-model="selected" :disabled="submitted"/>
+            <span class="font-medium" x-text="topic.title"></span>
+            <span class="ml-auto text-xs text-zinc-400" x-text="displayPercent(topic.id)"></span>
+          </label>
+        </template>
+        <div class="sm:col-span-2 flex items-center gap-3 mt-2">
+          <button type="submit" :disabled="submitted || selected.length===0" class="px-5 py-3 rounded-xl bg-emerald-500 text-zinc-900 font-semibold disabled:opacity-50">Submit Votes</button>
+          <p class="text-sm text-zinc-400" x-show="submitted">Thanks! Your vote was saved locally. Connect a backend to collect global results.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- EMAIL SIGNUP -->
+    <section id="signup" class="mt-10 rounded-3xl border border-white/10 p-6 sm:p-8 bg-white/5">
+      <h3 class="text-2xl font-bold">Get early access + drop alerts</h3>
+      <p class="mt-2 text-zinc-300">Join the list for the trailer, behind‑the‑scenes, and launch perks.</p>
+
+      <!-- Replace action with your Formspree/Beehiiv/Mailchimp endpoint when ready -->
+      <form class="mt-6 flex flex-col sm:flex-row gap-3" @submit.prevent="submitEmail">
+        <input type="email" required placeholder="you@example.com" x-model="email" class="flex-1 px-4 py-3 rounded-xl bg-zinc-900/60 border border-white/10 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="px-5 py-3 rounded-xl bg-zinc-100 text-zinc-900 font-semibold hover:bg-white">Notify Me</button>
+      </form>
+      <p class="mt-2 text-sm text-zinc-400" x-text="emailMsg"></p>
+    </section>
+
+    <!-- LONGER FEEDBACK -->
+    <section class="mt-10 rounded-3xl border border-white/10 p-6 sm:p-8 bg-white/5">
+      <h3 class="text-xl font-semibold">Pitch us a topic or guest</h3>
+      <p class="mt-2 text-zinc-300">Got something spicy? Tell us why it matters. Keep it to 300 chars.</p>
+      <form class="mt-4 flex flex-col gap-3" @submit.prevent="submitIdea">
+        <textarea maxlength="300" x-model="idea" class="min-h-[120px] px-4 py-3 rounded-xl bg-zinc-900/60 border border-white/10 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Your idea (max 300 chars)"></textarea>
+        <div class="flex items-center gap-3">
+          <button class="px-5 py-3 rounded-xl bg-emerald-500 text-zinc-900 font-semibold hover:bg-emerald-400">Send Idea</button>
+          <span class="text-sm text-zinc-400" x-text="ideaMsg"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 text-center text-sm text-zinc-400">
+      <p>© <span x-text="year"></span> Wit & Weed • “Knowledge is power & laughter is medicine.”</p>
+      <p class="mt-2">Built fast for MVP. <a class="underline hover:text-white" href="#" @click.prevent="copyDeploy()">Copy quick deploy instructions</a>.</p>
+    </footer>
+  </main>
+
+  <script>
+    function witWeedApp() {
+      const LS_VOTES = 'waw_votes';
+      const LS_EMAILS = 'waw_emails';
+      const LS_IDEAS = 'waw_ideas';
+      const topics = [
+        { id: 'ai-cohost', title: 'How an AI co‑host actually works' },
+        { id: 'cannabis-science', title: 'New research: cannabinoids & wellness' },
+        { id: 'startup-ops', title: 'Cannabis startup ops & compliance' },
+        { id: 'growth-hacks', title: 'Low‑budget growth hacks for small biz' },
+        { id: 'myth-busting', title: 'Myth‑busting: cannabis claims' },
+        { id: 'cultivation', title: 'Cultivation tech: airflow, DLI, substrates' },
+      ];
+
+      // load votes
+      const stored = JSON.parse(localStorage.getItem(LS_VOTES) || '{}');
+      const voteCounts = topics.reduce((acc, t) => ({ ...acc, [t.id]: stored[t.id] || 0 }), {});
+      const totalVotes = () => Object.values(voteCounts).reduce((a,b)=>a+b,0);
+
+      return {
+        year: new Date().getFullYear(),
+        topics,
+        selected: [],
+        submitted: false,
+        email: '',
+        emailMsg: '',
+        idea: '',
+        ideaMsg: '',
+        displayPercent(id){
+          const tv = totalVotes();
+          if (!tv) return '0%';
+          return Math.round((voteCounts[id] / tv) * 100) + '%';
+        },
+        submitVotes(){
+          if (this.selected.length === 0) return;
+          this.selected.slice(0,2).forEach(id => voteCounts[id] = (voteCounts[id]||0) + 1);
+          localStorage.setItem(LS_VOTES, JSON.stringify(voteCounts));
+          this.submitted = true;
+          // Analytics hook
+          console.log('[analytics] vote_submit', this.selected);
+          alert('Thanks for voting!');
+        },
+        submitEmail(){
+          if (!this.email) return;
+          const emails = JSON.parse(localStorage.getItem(LS_EMAILS) || '[]');
+          emails.push({ email: this.email, ts: Date.now() });
+          localStorage.setItem(LS_EMAILS, JSON.stringify(emails));
+          this.emailMsg = 'Thanks! Saved locally. Connect a real email provider to collect signups.';
+          // Analytics hook
+          console.log('[analytics] email_submit', this.email);
+          this.email = '';
+        },
+        submitIdea(){
+          if (!this.idea) return;
+          const ideas = JSON.parse(localStorage.getItem(LS_IDEAS) || '[]');
+          ideas.push({ idea: this.idea, ts: Date.now() });
+          localStorage.setItem(LS_IDEAS, JSON.stringify(ideas));
+          this.ideaMsg = 'Sent (locally). Swap this for a Google Form or Tally embed to collect ideas.';
+          console.log('[analytics] idea_submit');
+          this.idea = '';
+        },
+        copyDeploy(){
+          const text = `\nQuick Deploy (GitHub Pages)\n1) Create a new public repo (e.g., wit-and-weed-site).\n2) Add this index.html at the repo root.\n3) Commit & push.\n4) In repo settings → Pages → Source: Deploy from a branch → main / root.\n5) Wait ~2 min; your site appears at https://<username>.github.io/wit-and-weed-site/\n6) Add a custom domain later if desired.\n\nNext: Replace email form with Formspree/Beehiiv, and embed a Google Form for long feedback.\n`;
+          navigator.clipboard.writeText(text).then(()=>alert('Deploy instructions copied to clipboard.'));
+        }
+      }
+    }
+  </script>
+</body>
+</html>
